@@ -129,21 +129,21 @@ class ReminderAlarmClock extends PanelMenu.Button {
 
     _makeUi(labels) {
         let oneBox = new St.BoxLayout({ vertical: false });
-        oneBox.add(this._makeButtonsColon([labels[2], labels[3]]));
-        oneBox.add(this._makeButtonsColon([labels[4], labels[5]]));
+        oneBox.add_child(this._makeButtonsColon([labels[2], labels[3]]));
+        oneBox.add_child(this._makeButtonsColon([labels[4], labels[5]]));
 
         let twoBox = new St.BoxLayout({ vertical: true });
-        twoBox.add(this.timeLabel);
-        twoBox.add(oneBox);
+        twoBox.add_child(this.timeLabel);
+        twoBox.add_child(oneBox);
 
         let threeBox = new St.BoxLayout({ vertical: false });
-        threeBox.add(twoBox);
-        threeBox.add(
+        threeBox.add_child(twoBox);
+        threeBox.add_child(
             this._makeButtonsColon([this.ResetLabel, labels[0], labels[1]]));
 
         let mainBox = new St.BoxLayout({ vertical: true });
-        mainBox.add(threeBox);
-        mainBox.add(this.messageEntry);
+        mainBox.add_child(threeBox);
+        mainBox.add_child(this.messageEntry);
 
         return mainBox;
     }
@@ -250,8 +250,8 @@ class ReminderAlarmClock extends PanelMenu.Button {
                 Main.popModal(this._modalGrab);
             }
         });
-        reminder.add(label);
-        reminder.add(button);
+        reminder.add_child(label);
+        reminder.add_child(button);
         Main.uiGroup.add_actor(reminder);
         this._setReminderPosition(reminder);
         this._modalGrab = Main.pushModal(reminder);
