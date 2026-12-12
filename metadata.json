@@ -8,6 +8,11 @@
     "settings-schema": "org.gnome.shell.extensions.reminderalarmclock",
 
     "shell-version": [
-        "45"
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50"
     ]
 }
