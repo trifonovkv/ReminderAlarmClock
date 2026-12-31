@@ -228,7 +228,7 @@ class ReminderAlarmClock extends PanelMenu.Button {
         let reminder = new St.Label({
             style_class: 'rac-message-label-with-border'
         });
-        Main.uiGroup.add_actor(reminder);
+        Main.uiGroup.add_child(reminder);
         reminder.text = this.messageEntry.text;
         reminder.opacity = 255;
         this._setReminderPosition(reminder);
@@ -238,7 +238,7 @@ class ReminderAlarmClock extends PanelMenu.Button {
             duration: 5000,
             transition: Clutter.AnimationMode.EASE_OUT_QUAD,
             onComplete: () => {
-                Main.uiGroup.remove_actor(reminder);
+                Main.uiGroup.remove_child(reminder);
             }
         });
     }
@@ -255,7 +255,7 @@ class ReminderAlarmClock extends PanelMenu.Button {
             style_class: 'rac-message-layout'
         });
         button.connect('clicked', () => {
-            Main.uiGroup.remove_actor(reminder);
+            Main.uiGroup.remove_child(reminder);
 
             if(this._modalGrab) {
                 Main.popModal(this._modalGrab);
@@ -263,7 +263,7 @@ class ReminderAlarmClock extends PanelMenu.Button {
         });
         reminder.add_child(label);
         reminder.add_child(button);
-        Main.uiGroup.add_actor(reminder);
+        Main.uiGroup.add_child(reminder);
         this._setReminderPosition(reminder);
         this._modalGrab = Main.pushModal(reminder);
     }
